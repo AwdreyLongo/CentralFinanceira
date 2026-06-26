@@ -1,0 +1,152 @@
+A visão do projeto
+
+O objetivo não é criar uma planilha de casamento.
+
+O objetivo é criar um sistema capaz de responder perguntas como:
+
+Quanto posso gastar hoje?
+Onde devo investir o próximo aporte?
+Vale pagar este fornecedor à vista?
+Quanto terei em agosto de 2028 para comprar o imóvel?
+Quanto meu patrimônio renderá até dezembro de 2030?
+Estou adiantado ou atrasado em relação às minhas metas?
+
+Se fizermos isso direito, essa planilha continuará útil por muitos anos.
+
+Sprint 0 – Arquitetura
+
+Antes de criar qualquer cálculo, vamos montar a estrutura.
+
+Passo 1 — Criar o arquivo
+
+Crie um Google Sheets chamado:
+
+🏦 Central Financeira
+
+Passo 2 — Criar as abas
+
+Crie exatamente estas abas (nessa ordem):
+
+Ordem	Nome	Função
+00	Dashboard	Visão geral (não mexeremos agora)
+01	Config	Configurações gerais
+02	BD_Aportes	Todo dinheiro que entra
+03	BD_Despesas	Toda saída de dinheiro
+04	BD_Fornecedores	Cadastro dos fornecedores
+05	BD_Investimentos	Todas as aplicações financeiras
+06	CALC_Fluxo	Fluxo de caixa automático
+07	CALC_Patrimonio	Evolução patrimonial
+08	CALC_Metas	Acompanhamento das metas
+09	Simulações	Cenários "e se..."
+
+Não vamos preencher quase nada ainda. Apenas criar a estrutura.
+
+Passo 3 — Definir o padrão
+
+Quero que tudo siga um padrão.
+
+Datas
+
+Sempre o primeiro dia do mês.
+
+Exemplo:
+
+01/08/2026
+01/09/2026
+01/10/2026
+
+Nunca escreva "Ago/26" dentro da base de dados.
+
+Assim fica muito mais fácil usar fórmulas como SOMASES, FILTER, QUERY e gráficos.
+
+Valores
+
+Sempre números.
+
+Nunca escrever:
+
+R$ 5.000
+
+Mas sim
+
+5000
+
+O formato de moeda do Google Sheets exibirá "R$ 5.000,00", mas o valor armazenado será numérico.
+
+IDs
+
+Cada registro terá um identificador único.
+
+Por exemplo:
+
+Fornecedores
+FOR001
+FOR002
+FOR003
+Investimentos
+INV001
+INV002
+Aportes
+APO001
+
+Isso vai facilitar muito quando começarmos a usar automações.
+
+Passo 4 — Construir a aba Config
+
+Essa será a única aba onde parâmetros gerais poderão ser alterados.
+
+Eu faria algo assim:
+
+Campo	Valor	Observação
+Data inicial	01/08/2026	Início do planejamento
+Data final	31/12/2030	Horizonte inicial
+Data compra imóvel	01/08/2028	Meta principal
+Data casamento	18/11/2028	Evento principal
+Caixa mínimo	40000	Reserva de liquidez
+Meta patrimônio	(deixar em branco por enquanto)	Definiremos depois
+CDI anual	(preencher quando iniciar)	Atualizável
+Selic	(preencher quando iniciar)	Atualizável
+IPCA	(opcional)	Para análises futuras
+
+Todas as fórmulas deverão buscar esses valores daqui, nunca usar números fixos.
+
+Passo 5 — Nossa primeira regra de negócio
+
+Antes de criar qualquer cálculo, vamos documentar uma regra importante:
+
+Regra nº 001 — Fluxo de Caixa
+Saldo Inicial
++ Aportes
++ Rendimentos
+- Despesas
+- Aplicações
++ Resgates
+= Saldo Final
+
+Essa regra será a base de toda a Central Financeira.
+
+Como vamos trabalhar daqui para frente
+
+Acho que conseguimos fazer algo muito melhor do que uma planilha tradicional se seguirmos um processo disciplinado.
+
+Minha proposta é:
+
+Sprint 0 (hoje): montar toda a arquitetura e as tabelas-base.
+Sprint 1: construir o módulo de fluxo de caixa (o "motor" da planilha).
+Sprint 2: adicionar fornecedores e gerar automaticamente todas as parcelas.
+Sprint 3: integrar os investimentos e calcular a rentabilidade.
+Sprint 4: criar dashboards, metas e simulações.
+O que eu gostaria que fizéssemos diferente
+
+Quero que essa planilha seja construída como um software profissional. Para isso, em cada sprint eu vou te entregar:
+
+Objetivo do módulo (o que ele resolve).
+Estrutura exata da aba (colunas e tipos de dados).
+Regras de negócio.
+Fórmulas.
+Validações e listas suspensas.
+Melhorias futuras.
+
+Assim, no final, você terá uma Central Financeira organizada, fácil de manter e preparada para crescer.
+
+Depois que você criar essas abas e a aba 01_Config, me avise. A partir daí começaremos a construir o primeiro módulo de verdade: o banco de dados de aportes (BD_Aportes), que será a base de todos os cálculos financeiros da Central.
